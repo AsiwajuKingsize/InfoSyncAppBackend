@@ -1,0 +1,30 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace InfoSyncAppBackend.Application.DTOs;
+
+public class MemberSubmissionDto
+{
+    // Tier 1
+    public string FirstName { get; set; } = default!;
+    public string LastName { get; set; } = default!;
+    public string? Suffix { get; set; }
+    public string Email { get; set; } = default!;
+    public string PhoneNumber { get; set; } = default!;
+    public string PhoneType { get; set; } = default!;
+    public DateTime DateOfBirth { get; set; }
+    public string Sex { get; set; } = default!;
+
+    // Tier 2
+    public string? AddressLine1 { get; set; }
+    public string? AddressLine2 { get; set; }
+    public string? City { get; set; }
+    public string? State { get; set; }
+    public string? ZipCode { get; set; }
+
+    // Tier 3
+    public string? PolicyNumber { get; set; }
+    public string? GroupNumber { get; set; }
+
+    // Consent
+    public bool AgreedToPrivacyPolicy { get; set; }
+}

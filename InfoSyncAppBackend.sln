@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend", "InfoSyncAppBackend\InfoSyncAppBackend.csproj", "{092D6E4D-571C-4F0D-AD8B-C13E6A0EDB29}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{EE9DF036-0856-44E3-A123-BF5755890A7F}"
+	ProjectSection(SolutionItems) = preProject
+		compose.yaml = compose.yaml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend.API", "InfoSyncAppBackend.API\InfoSyncAppBackend.API.csproj", "{6206AE5B-6D6D-499B-B2EE-F4F1A4E4B1C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend.Domain", "InfoSyncAppBackend.Domain\InfoSyncAppBackend.Domain.csproj", "{53908A25-348E-4270-A938-64AD39146BA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend.Application", "InfoSyncAppBackend.Application\InfoSyncAppBackend.Application.csproj", "{1069C333-39FF-4111-A7FA-88096AE1C053}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend.Infrastructure", "InfoSyncAppBackend.Infrastructure\InfoSyncAppBackend.Infrastructure.csproj", "{6E2F8182-A146-44D1-A5DD-483298FD522E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InfoSyncAppBackend.Tests", "InfoSyncAppBackend.Tests\InfoSyncAppBackend.Tests.csproj", "{E47844E6-0E69-4563-969A-DF0429AF7347}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{092D6E4D-571C-4F0D-AD8B-C13E6A0EDB29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{092D6E4D-571C-4F0D-AD8B-C13E6A0EDB29}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{092D6E4D-571C-4F0D-AD8B-C13E6A0EDB29}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{092D6E4D-571C-4F0D-AD8B-C13E6A0EDB29}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6206AE5B-6D6D-499B-B2EE-F4F1A4E4B1C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6206AE5B-6D6D-499B-B2EE-F4F1A4E4B1C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6206AE5B-6D6D-499B-B2EE-F4F1A4E4B1C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6206AE5B-6D6D-499B-B2EE-F4F1A4E4B1C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53908A25-348E-4270-A938-64AD39146BA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53908A25-348E-4270-A938-64AD39146BA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53908A25-348E-4270-A938-64AD39146BA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53908A25-348E-4270-A938-64AD39146BA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1069C333-39FF-4111-A7FA-88096AE1C053}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1069C333-39FF-4111-A7FA-88096AE1C053}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1069C333-39FF-4111-A7FA-88096AE1C053}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1069C333-39FF-4111-A7FA-88096AE1C053}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E2F8182-A146-44D1-A5DD-483298FD522E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E2F8182-A146-44D1-A5DD-483298FD522E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E2F8182-A146-44D1-A5DD-483298FD522E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E2F8182-A146-44D1-A5DD-483298FD522E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E47844E6-0E69-4563-969A-DF0429AF7347}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E47844E6-0E69-4563-969A-DF0429AF7347}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E47844E6-0E69-4563-969A-DF0429AF7347}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E47844E6-0E69-4563-969A-DF0429AF7347}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

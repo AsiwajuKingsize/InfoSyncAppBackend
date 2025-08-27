@@ -1,0 +1,6 @@
+@InfoSyncAppBackend_HostAddress = http://localhost:5270
+
+GET {{InfoSyncAppBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

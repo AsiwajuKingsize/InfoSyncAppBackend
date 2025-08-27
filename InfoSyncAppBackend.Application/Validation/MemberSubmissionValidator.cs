@@ -1,0 +1,39 @@
+using FluentValidation;
+using InfoSyncAppBackend.Application.DTOs;
+
+namespace InfoSyncAppBackend.Application.Validation;
+
+public class MemberSubmissionValidator : AbstractValidator<MemberSubmissionDto>
+{
+    public MemberSubmissionValidator()
+    {
+        // Tier 1 - Required
+        RuleFor(x => x.FirstName).NotEmpty().MaximumLength(100);
+        RuleFor(x => x.LastName).NotEmpty().MaximumLength(100);
+        //RuleFor(x => x.Email).NotEmpty().EmailAddress();
+        RuleFor(x => x.Email).Matches(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+                .WithMessage("Please enter a valid email address.");
+        RuleFor(x => x.PhoneNumber).NotEmpty().MaximumLength(15);
+        RuleFor(x => x.PhoneType).NotEmpty().MaximumLength(20);
+        RuleFor(x => x.DateOfBirth).NotEmpty();        
+        RuleFor(x => x.Sex).NotEmpty().Must(x => x == "Male" || x == "Female" || x == "Other");
+
+       
+
+
+        // Tier 2 - Optional but length constrained
+        RuleFor(x => x.AddressLine1).MaximumLength(200);
+        RuleFor(x => x.AddressLine2).MaximumLength(200);
+        RuleFor(x => x.City).MaximumLength(100);
+        RuleFor(x => x.State).MaximumLength(100);
+        RuleFor(x => x.ZipCode).MaximumLength(10);
+
+        // Tier 3 - Optional
+        RuleFor(x => x.PolicyNumber).MaximumLength(50);
+        RuleFor(x => x.GroupNumber).MaximumLength(50);
+
+        // Consent
+        RuleFor(x => x.AgreedToPrivacyPolicy)
+            .Equal(true).WithMessage("You must agree to the privacy policy.");
+    }
+}

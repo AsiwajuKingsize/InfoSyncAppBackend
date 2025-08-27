@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\InfoSyncAppBackend.Application\InfoSyncAppBackend.Application.csproj" />
+      <ProjectReference Include="..\InfoSyncAppBackend.Domain\InfoSyncAppBackend.Domain.csproj" />
+      <ProjectReference Include="..\InfoSyncAppBackend.Infrastructure\InfoSyncAppBackend.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="AutoMapper" Version="15.0.1" />
+      <PackageReference Include="FluentAssertions" Version="8.5.0" />
+      <PackageReference Include="Moq" Version="4.20.72" />
+      <PackageReference Include="xunit" Version="2.9.3" />
+    </ItemGroup>
+
+</Project>
