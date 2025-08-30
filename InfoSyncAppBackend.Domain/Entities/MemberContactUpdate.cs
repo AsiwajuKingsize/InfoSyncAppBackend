@@ -28,4 +28,14 @@ public class MemberContactUpdate
     // Consent and metadata
     public bool AgreedToPrivacyPolicy { get; set; }
     public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+
+    public bool AgreedToEmailMessage { get; set; }
+
+    public bool AgreedToTextMessage { get; set; }
+
+    //QR Paraameter
+    public string? QRParameter1 { get; set; }
+    public string? QRParameter2 { get; set; }
+    public string? QRParameter3 { get; set; }
+    public string? QRParameter4 { get; set; }
 }

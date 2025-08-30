@@ -22,6 +22,8 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Host.UseSerilog();
 
+
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -35,6 +37,9 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+
+// Run migrations automatically
+app.ApplyMigrations();
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();

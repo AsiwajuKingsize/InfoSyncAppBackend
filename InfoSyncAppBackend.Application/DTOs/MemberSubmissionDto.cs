@@ -27,4 +27,15 @@ public class MemberSubmissionDto
 
     // Consent
     public bool AgreedToPrivacyPolicy { get; set; }
+
+    public bool AgreedToEmailMessage { get; set; }
+
+    public bool AgreedToTextMessage { get; set; }
+
+    //QR Paraameter
+    public string? QRParameter1 { get; set; }
+    public string? QRParameter2 { get; set; }
+    public string? QRParameter3 { get; set; }
+    public string? QRParameter4 { get; set; }
+
 }

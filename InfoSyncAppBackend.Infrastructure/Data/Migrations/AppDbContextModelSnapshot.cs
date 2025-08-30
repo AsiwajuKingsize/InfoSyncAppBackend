@@ -34,14 +34,20 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                     b.Property<string>("AddressLine2")
                         .HasColumnType("text");
 
+                    b.Property<bool>("AgreedToEmailMessage")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("AgreedToPrivacyPolicy")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("AgreedToTextMessage")
                         .HasColumnType("boolean");
 
                     b.Property<string>("City")
                         .HasColumnType("text");
 
-                    b.Property<DateOnly>("DateOfBirth")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("DateOfBirth")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -67,6 +73,18 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("PolicyNumber")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QRParameter1")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QRParameter2")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QRParameter3")
+                        .HasColumnType("text");
+
+                    b.Property<string>("QRParameter4")
                         .HasColumnType("text");
 
                     b.Property<string>("Sex")

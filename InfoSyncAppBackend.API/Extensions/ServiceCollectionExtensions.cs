@@ -10,6 +10,7 @@ using InfoSyncAppBackend.Infrastructure.Data;
 using InfoSyncAppBackend.Infrastructure.Repositories;
 using InfoSyncAppBackend.Infrastructure.Services.Common;
 using InfoSyncAppBackend.Infrastructure.Services.Members;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -78,5 +79,12 @@ public static class ServiceCollectionExtensions
         });
 
         return services;
+    }
+
+    public static void ApplyMigrations(this IApplicationBuilder app)
+    {
+        using var scope = app.ApplicationServices.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        dbContext.Database.Migrate();
     }
 }

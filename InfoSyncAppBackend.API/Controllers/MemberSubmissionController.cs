@@ -1,8 +1,10 @@
 using FluentValidation;
+using InfoSyncAppBackend.Application.Common;
 using InfoSyncAppBackend.Application.DTOs;
 using InfoSyncAppBackend.Application.Interfaces.Common;
 using InfoSyncAppBackend.Application.Interfaces.Members;
 using InfoSyncAppBackend.Domain.Entities;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using System;
@@ -23,23 +25,29 @@ public class MemberSubmissionController : ControllerBase
         _validator = validator;
     }
 
-   
+
+    [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(Response<MemberContactUpdate>))]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(ProblemDetails))]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError, Type = typeof(ProblemDetails))]
+    [Produces("application/json")]
+    [Consumes("application/json")]
     [HttpPost("/add-member")]
-    public async Task<ActionResult<MemberContactUpdate>> AddMemberContact(MemberSubmissionDto memberSubmissionDto)
+    public async Task<ActionResult<Response<MemberContactUpdate>>> AddMemberContact(MemberSubmissionDto memberSubmissionDto)
     {
-        var result = await _validator.ValidateAsync(memberSubmissionDto);
-        if (!result.IsValid)
+        var result = new Response<MemberContactUpdate>();
+        var validatorResult = await _validator.ValidateAsync(memberSubmissionDto);
+        if (!validatorResult.IsValid)
         {
             return BadRequest(new ProblemDetails()
             {
                 Type = "Invalid Request",
-                Detail = result.Errors.Single().ErrorMessage,
-                Title = "Model validaation Failure",
+                Detail = validatorResult.Errors.First().ErrorMessage,
+                Title = "Model validation Failure",
                 Instance = HttpContext.Request.Path
             });
         }
-        var model = await _submissionService.AddMemberContactUpdate(memberSubmissionDto);
-        return Ok(model);
+        result.Data = await _submissionService.AddMemberContactUpdate(memberSubmissionDto);
+        return Ok(result);
     }
 
 
