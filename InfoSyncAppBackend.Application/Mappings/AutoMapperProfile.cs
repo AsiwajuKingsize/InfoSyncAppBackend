@@ -9,5 +9,6 @@ public class AutoMapperProfile : Profile
     public AutoMapperProfile()
     {
         CreateMap<MemberSubmissionDto, MemberContactUpdate>();
+        CreateMap<MemberSubmissionDto, MemberContactAnalytics>();
     }
 }

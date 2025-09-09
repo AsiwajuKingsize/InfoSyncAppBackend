@@ -1,3 +1,5 @@
+using System.Security;
+
 namespace InfoSyncAppBackend.Domain.Entities;
 
 public class MemberContactUpdate
@@ -13,6 +15,8 @@ public class MemberContactUpdate
     public string PhoneType { get; set; } = default!;
     public DateTime DateOfBirth { get; set; }
     public string Sex { get; set; } = default!;
+
+    public string Role { get; set; } = default!;
 
     // Tier 2
     public string? AddressLine1 { get; set; }
@@ -32,10 +36,17 @@ public class MemberContactUpdate
     public bool AgreedToEmailMessage { get; set; }
 
     public bool AgreedToTextMessage { get; set; }
+    public bool AgreedToCall { get; set; }
 
     //QR Paraameter
     public string? QRParameter1 { get; set; }
     public string? QRParameter2 { get; set; }
     public string? QRParameter3 { get; set; }
     public string? QRParameter4 { get; set; }
+
+    //Metrics
+    public decimal? LocationLatitude { get; set; }
+    public decimal? LocationLongitude { get; set; }
+    //public string? IPAddress { get; set; }
+    //public string? OSAndBrowser { get; set; } 
 }

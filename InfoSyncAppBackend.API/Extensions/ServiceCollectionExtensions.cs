@@ -37,6 +37,7 @@ public static class ServiceCollectionExtensions
         // Add repositories
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         services.AddScoped<IMemberContactUpdateRepository, MemberContactUpdateRepository>();
+        services.AddScoped<IMemberContactAnalyticsRepository, MemberContactAnalyticsRepository>();
 
         return services;
     }

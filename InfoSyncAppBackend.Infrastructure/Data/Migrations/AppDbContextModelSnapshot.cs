@@ -22,6 +22,29 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("InfoSyncAppBackend.Domain.Entities.MemberContactAnalytics", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("IPAddress")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("LocationLatitude")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("LocationLongitude")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("OSAndBrowser")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MemberContactAnalytics");
+                });
+
             modelBuilder.Entity("InfoSyncAppBackend.Domain.Entities.MemberContactUpdate", b =>
                 {
                     b.Property<Guid>("Id")
@@ -33,6 +56,9 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
 
                     b.Property<string>("AddressLine2")
                         .HasColumnType("text");
+
+                    b.Property<bool>("AgreedToCall")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("AgreedToEmailMessage")
                         .HasColumnType("boolean");
@@ -64,6 +90,12 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<decimal?>("LocationLatitude")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("LocationLongitude")
+                        .HasColumnType("numeric");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("text");
@@ -85,6 +117,10 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("QRParameter4")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("Sex")

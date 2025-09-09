@@ -46,6 +46,8 @@ public class MemberSubmissionController : ControllerBase
                 Instance = HttpContext.Request.Path
             });
         }
+        memberSubmissionDto.IPAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+        memberSubmissionDto.OSAndBrowser = Request.Headers["User-Agent"].ToString();
         result.Data = await _submissionService.AddMemberContactUpdate(memberSubmissionDto);
         return Ok(result);
     }

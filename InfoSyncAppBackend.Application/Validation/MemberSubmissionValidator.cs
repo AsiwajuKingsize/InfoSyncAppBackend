@@ -17,8 +17,9 @@ public class MemberSubmissionValidator : AbstractValidator<MemberSubmissionDto>
         RuleFor(x => x.PhoneType).NotEmpty().MaximumLength(20);
         RuleFor(x => x.DateOfBirth).NotEmpty();        
         RuleFor(x => x.Sex).NotEmpty().Must(x => x == "Male" || x == "Female" || x == "Other");
+        RuleFor(x => x.Role).NotEmpty().Must(x => x.ToLower() == "patient" || x.ToLower() == "caregiver");
 
-       
+
 
 
         // Tier 2 - Optional but length constrained
@@ -35,5 +36,11 @@ public class MemberSubmissionValidator : AbstractValidator<MemberSubmissionDto>
         // Consent
         RuleFor(x => x.AgreedToPrivacyPolicy)
             .Equal(true).WithMessage("You must agree to the privacy policy.");
+
+        // QR Parameters
+        RuleFor(x => x.QRParameter1).MaximumLength(50);
+        RuleFor(x => x.QRParameter2).MaximumLength(50);
+        RuleFor(x => x.QRParameter3).MaximumLength(50);
+        RuleFor(x => x.QRParameter4).MaximumLength(50);
     }
 }

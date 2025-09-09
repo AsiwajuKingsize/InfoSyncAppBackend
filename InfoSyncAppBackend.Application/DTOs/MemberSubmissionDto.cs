@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security;
+using System.Text.Json.Serialization;
 
 namespace InfoSyncAppBackend.Application.DTOs;
 
@@ -13,6 +15,7 @@ public class MemberSubmissionDto
     public string PhoneType { get; set; } = default!;
     public DateTime DateOfBirth { get; set; }
     public string Sex { get; set; } = default!;
+    public string Role { get; set; } = default!;
 
     // Tier 2
     public string? AddressLine1 { get; set; }
@@ -32,10 +35,20 @@ public class MemberSubmissionDto
 
     public bool AgreedToTextMessage { get; set; }
 
+    public bool AgreedToCall { get; set; }
+
     //QR Paraameter
     public string? QRParameter1 { get; set; }
     public string? QRParameter2 { get; set; }
     public string? QRParameter3 { get; set; }
     public string? QRParameter4 { get; set; }
+
+    //Metrics
+    public decimal? LocationLatitude { get; set; }
+    public decimal? LocationLongitude { get; set; }
+    [JsonIgnore]
+    public string? IPAddress { get; set; }
+    [JsonIgnore]
+    public string? OSAndBrowser { get; set; }
 
 }
