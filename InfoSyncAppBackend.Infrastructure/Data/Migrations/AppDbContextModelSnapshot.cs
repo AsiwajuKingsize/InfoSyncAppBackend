@@ -69,6 +69,24 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                     b.Property<bool>("AgreedToTextMessage")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("CaregiverEmail")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CaregiverFirstName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CaregiverLastName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CaregiverPhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CaregiverPhoneType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CaregiverSuffix")
+                        .HasColumnType("text");
+
                     b.Property<string>("City")
                         .HasColumnType("text");
 

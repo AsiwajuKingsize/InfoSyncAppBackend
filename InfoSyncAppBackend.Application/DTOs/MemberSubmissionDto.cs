@@ -17,6 +17,14 @@ public class MemberSubmissionDto
     public string Sex { get; set; } = default!;
     public string Role { get; set; } = default!;
 
+    // Care giver 1
+    public string? CaregiverFirstName { get; set; } = default!;
+    public string? CaregiverLastName { get; set; } = default!;
+    public string? CaregiverSuffix { get; set; }
+    public string? CaregiverEmail { get; set; } = default!;
+    public string? CaregiverPhoneNumber { get; set; } = default!;
+    public string? CaregiverPhoneType { get; set; } = default!;
+
     // Tier 2
     public string? AddressLine1 { get; set; }
     public string? AddressLine2 { get; set; }
@@ -34,8 +42,6 @@ public class MemberSubmissionDto
     public bool AgreedToEmailMessage { get; set; }
 
     public bool AgreedToTextMessage { get; set; }
-
-    public bool AgreedToCall { get; set; }
 
     //QR Paraameter
     public string? QRParameter1 { get; set; }
