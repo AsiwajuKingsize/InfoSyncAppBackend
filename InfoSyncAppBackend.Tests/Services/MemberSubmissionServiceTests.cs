@@ -1,6 +1,5 @@
 using InfoSyncAppBackend.Application.Interfaces.Common;
 using InfoSyncAppBackend.Application.Interfaces.Persistence;
-using InfoSyncAppBackend.Application.Mappings;
 
 namespace InfoSyncAppBackend.Tests.Services;
 
@@ -17,17 +16,17 @@ public class MemberSubmissionServiceTests
     private readonly Mock<IMemberContactUpdateRepository> _repoMock = new();
     private readonly Mock<ILoggerManager> _loggerMock = new();
     private readonly Mock<IValidator<MemberSubmissionDto>> _validatorMock = new();
-    private readonly IMapper _mapper;
+ 
 
-    public MemberSubmissionServiceTests()
-    {
-        var config = new MapperConfiguration(cfg =>
-        {
-            cfg.AddProfile<AutoMapperProfile>();
-        },null);
+    //public MemberSubmissionServiceTests()
+    //{
+    //    var config = new MapperConfiguration(cfg =>
+    //    {
+    //        cfg.AddProfile<AutoMapperProfile>();
+    //    },null);
 
-        _mapper = config.CreateMapper();
-    }
+    //    _mapper = config.CreateMapper();
+    //}
 
     //[Fact]
     //public async Task CreateMemberConctUpdateAsync_ReturnsFalse_WhenInvalidInput()

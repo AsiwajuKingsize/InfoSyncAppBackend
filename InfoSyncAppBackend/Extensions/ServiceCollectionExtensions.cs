@@ -40,7 +40,7 @@ namespace InfoSyncAppBackend.Extensions
                         new List<string>()
                     }
                 });
-                        });
+            });
 
         }
        

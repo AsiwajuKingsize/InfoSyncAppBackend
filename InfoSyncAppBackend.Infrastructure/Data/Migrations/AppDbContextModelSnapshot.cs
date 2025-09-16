@@ -37,10 +37,16 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                     b.Property<decimal?>("LocationLongitude")
                         .HasColumnType("numeric");
 
+                    b.Property<Guid>("MemberContactUpdateId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("OSAndBrowser")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MemberContactUpdateId")
+                        .IsUnique();
 
                     b.ToTable("MemberContactAnalytics");
                 });
@@ -56,9 +62,6 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
 
                     b.Property<string>("AddressLine2")
                         .HasColumnType("text");
-
-                    b.Property<bool>("AgreedToCall")
-                        .HasColumnType("boolean");
 
                     b.Property<bool>("AgreedToEmailMessage")
                         .HasColumnType("boolean");
@@ -160,6 +163,23 @@ namespace InfoSyncAppBackend.Infrastructure.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MemberContactUpdates");
+                });
+
+            modelBuilder.Entity("InfoSyncAppBackend.Domain.Entities.MemberContactAnalytics", b =>
+                {
+                    b.HasOne("InfoSyncAppBackend.Domain.Entities.MemberContactUpdate", "MemberContactUpdate")
+                        .WithOne("MemberContactAnalytics")
+                        .HasForeignKey("InfoSyncAppBackend.Domain.Entities.MemberContactAnalytics", "MemberContactUpdateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MemberContactUpdate");
+                });
+
+            modelBuilder.Entity("InfoSyncAppBackend.Domain.Entities.MemberContactUpdate", b =>
+                {
+                    b.Navigation("MemberContactAnalytics")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

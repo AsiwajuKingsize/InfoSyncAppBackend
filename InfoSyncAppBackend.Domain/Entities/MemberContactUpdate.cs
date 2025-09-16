@@ -1,4 +1,5 @@
 using System.Security;
+using System.Text.Json.Serialization;
 
 namespace InfoSyncAppBackend.Domain.Entities;
 
@@ -55,6 +56,8 @@ public class MemberContactUpdate
     //Metrics
     public decimal? LocationLatitude { get; set; }
     public decimal? LocationLongitude { get; set; }
-    //public string? IPAddress { get; set; }
-    //public string? OSAndBrowser { get; set; } 
+    [JsonIgnore]
+    public MemberContactAnalytics MemberContactAnalytics { get; set; }
+
+
 }

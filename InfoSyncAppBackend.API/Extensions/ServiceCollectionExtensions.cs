@@ -1,10 +1,10 @@
-using AutoMapper;
+//using AutoMapper;
 using FluentValidation;
 using InfoSyncAppBackend.Application.DTOs;
 using InfoSyncAppBackend.Application.Interfaces.Common;
 using InfoSyncAppBackend.Application.Interfaces.Members;
 using InfoSyncAppBackend.Application.Interfaces.Persistence;
-using InfoSyncAppBackend.Application.Mappings;
+//using InfoSyncAppBackend.Application.Mappings;
 using InfoSyncAppBackend.Application.Validation;
 using InfoSyncAppBackend.Infrastructure.Data;
 using InfoSyncAppBackend.Infrastructure.Repositories;
@@ -49,22 +49,22 @@ public static class ServiceCollectionExtensions
         return services;
     }
     
-    public static IServiceCollection AddAutoMapperProfiles(this IServiceCollection services)
-    {
-        services.AddSingleton<IMapper>(provider =>
-        {
-            var loggerFactory = provider.GetRequiredService<ILoggerFactory>();
+    //public static IServiceCollection AddAutoMapperProfiles(this IServiceCollection services)
+    //{
+    //    services.AddSingleton<IMapper>(provider =>
+    //    {
+    //        var loggerFactory = provider.GetRequiredService<ILoggerFactory>();
 
-            var config = new MapperConfiguration(cfg =>
-            {
-                cfg.AddProfile<AutoMapperProfile>();
-            }, loggerFactory);
+    //        var config = new MapperConfiguration(cfg =>
+    //        {
+    //            cfg.AddProfile<AutoMapperProfile>();
+    //        }, loggerFactory);
 
-            return config.CreateMapper();
-        });
+    //        return config.CreateMapper();
+    //    });
 
-        return services;
-    }
+    //    return services;
+    //}
     
     public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration config)
     {

@@ -15,6 +15,11 @@ public class AppDbContext : DbContext
     {
         modelBuilder.Entity<MemberContactUpdate>().HasKey(x => x.Id);
         modelBuilder.Entity<MemberContactAnalytics>().HasKey(x => x.Id);
+        
+        modelBuilder.Entity<MemberContactUpdate>()
+            .HasOne(s => s.MemberContactAnalytics) 
+            .WithOne(sa => sa.MemberContactUpdate) 
+            .HasForeignKey<MemberContactAnalytics>(sa => sa.MemberContactUpdateId);
         base.OnModelCreating(modelBuilder);
     }
 }
